@@ -122,7 +122,9 @@ def main():
         if 끝 and 끝 < 자정:
             지난것 += 1
             continue
-        키 = str(계정).strip().lower()
+        # 시트에 'Global -NY' 처럼 띄어쓰기가 끼어든 적이 있다. 사이 공백을 떼서
+        # 같은 계정으로 읽는다 — 안 그러면 화면에 없는 계정이 하나 더 생긴다.
+        키 = re.sub(r"\s+", "", str(계정)).lower()
         ko, en = 계정이름.get(키, (str(계정).strip(), str(계정).strip()))
         줄 = collections.OrderedDict([
             ("계정ko", ko),
